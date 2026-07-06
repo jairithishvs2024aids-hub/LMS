@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Learning Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="login.jpg">
+</head>
+<body>
+    <div class="lms-container">
+        <header class="lms-header">
+            <div class="header-content">
+                <h1>🎓 LearnHub</h1>
+                <div class="user-info">
+                    <span id="welcomeUser">Welcome, User!</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="lms-nav">
+            <button class="nav-btn active" data-tab="courses">📚 My Courses</button>
+            <button class="nav-btn" data-tab="progress">📊 Progress</button>
+            <button class="nav-btn" data-tab="profile">👤 Profile</button>
+        </nav>
+        
+        <main class="lms-main">
+            <div id="courses" class="tab-content active">
+                <div class="section-header">
+                    <h2>Available Courses</h2>
+                    <p>Expand your knowledge with our curated video courses</p>
+                </div>
+                
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="all">All Courses</button>
+                    <button class="category-btn" data-category="programming">💻 Programming</button>
+                    <button class="category-btn" data-category="design">🎨 Design & Creative</button>
+                    <button class="category-btn" data-category="cloud">☁️ Cloud & DevOps</button>
+                    <button class="category-btn" data-category="ai">🤖 AI & Data Science</button>
+                    <button class="category-btn" data-category="mobile">📱 Mobile & Games</button>
+                    <button class="category-btn" data-category="business">📊 Business</button>
+                </div>
+                
+                <div class="courses-container">
+                    <div class="category-section" id="programming-section">
+                        <h3 class="category-title">💻 Programming & Development</h3>
+                        <div class="courses-grid" id="programming-courses"></div>
+                    </div>
+                    
+                    <div class="category-section" id="design-section">
+                        <h3 class="category-title">🎨 Design & Creative</h3>
+                        <div class="courses-grid" id="design-courses"></div>
+                    </div>
+                    
+                    <div class="category-section" id="cloud-section">
+                        <h3 class="category-title">☁️ Cloud & DevOps</h3>
+                        <div class="courses-grid" id="cloud-courses"></div>
+                    </div>
+                    
+                    <div class="category-section" id="ai-section">
+                        <h3 class="category-title">🤖 AI & Data Science</h3>
+                        <div class="courses-grid" id="ai-courses"></div>
+                    </div>
+                    
+                    <div class="category-section" id="mobile-section">
+                        <h3 class="category-title">📱 Mobile & Game Development</h3>
+                        <div class="courses-grid" id="mobile-courses"></div>
+                    </div>
+                    
+                    <div class="category-section" id="business-section">
+                        <h3 class="category-title">📊 Business & Marketing</h3>
+                        <div class="courses-grid" id="business-courses"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="progress" class="tab-content">
+                <div class="section-header">
+                    <h2>Learning Progress</h2>
+                    <p>Track your learning journey</p>
+                </div>
+                
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <h3 id="enrolledCount">0</h3>
+                        <p>Courses Enrolled</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="completedCount">7</h3>
+                        <p>Completed</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalTime">0h</h3>
+                        <p>Total Watch Time</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24</h3>
+                        <p>Available Courses</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="profile" class="tab-content">
+                <div class="section-header">
+                    <h2>User Profile</h2>
+                    <p>Manage your account information</p>
+                </div>
+                
+                <div class="profile-card">
+                    <div id="userProfile">
+                        <!-- User profile will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Course Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample course data
+        const courses = [
+            {
+                id: 1,
+                title: "JavaScript Fundamentals",
+                description: "Master JavaScript from basics to advanced concepts. Includes ES6+, DOM manipulation, and async programming.",
+                duration: "2h 30m",
+                actualMinutes: 150,
+                videoId: "PkZNo7MFNFg",
+                thumbnail: "https://img.youtube.com/vi/PkZNo7MFNFg/maxresdefault.jpg",
+                level: "Beginner",
+                price: 4149,
+                originalPrice: 6639,
+                rating: 4.8,
+                students: 12543,
+                instructor: "John Smith",
+                lessons: 24,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 45,
+                category: "programming"
+            },
+            {
+                id: 2,
+                title: "React.js Complete Guide",
+                description: "Complete React development course with hooks, context, Redux, and modern patterns. Build 5 real projects.",
+                duration: "4h 15m",
+                actualMinutes: 255,
+                videoId: "Ke90Tje7VS0",
+                thumbnail: "https://img.youtube.com/vi/Ke90Tje7VS0/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 7469,
+                originalPrice: 10789,
+                rating: 4.9,
+                students: 8765,
+                instructor: "Sarah Johnson",
+                lessons: 42,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 180,
+                category: "programming"
+            },
+            {
+                id: 3,
+                title: "Node.js Backend Development",
+                description: "Professional backend development with Node.js, Express, MongoDB, and API design best practices.",
+                duration: "3h 45m",
+                actualMinutes: 225,
+                videoId: "TlB_eWDSMt4",
+                thumbnail: "https://img.youtube.com/vi/TlB_eWDSMt4/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 6639,
+                originalPrice: 9959,
+                rating: 4.7,
+                students: 6432,
+                instructor: "Mike Chen",
+                lessons: 36,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0,
+                category: "programming"
+            },
+            {
+                id: 4,
+                title: "CSS Grid & Flexbox Mastery",
+                description: "Complete guide to modern CSS layouts. Build responsive websites with Grid, Flexbox, and CSS animations.",
+                duration: "1h 50m",
+                actualMinutes: 110,
+                videoId: "jV8B24rSN5o",
+                thumbnail: "https://img.youtube.com/vi/jV8B24rSN5o/maxresdefault.jpg",
+                level: "Beginner",
+                price: 3319,
+                originalPrice: 4979,
+                rating: 4.6,
+                students: 9876,
+                instructor: "Emma Davis",
+                lessons: 18,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 110
+            },
+            {
+                id: 5,
+                title: "Python for Data Science",
+                description: "Complete data science bootcamp with Python, Pandas, NumPy, Matplotlib, and machine learning projects.",
+                duration: "5h 20m",
+                actualMinutes: 320,
+                videoId: "LHBE6Q9XlzI",
+                thumbnail: "https://img.youtube.com/vi/LHBE6Q9XlzI/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 8299,
+                originalPrice: 12449,
+                rating: 4.8,
+                students: 5432,
+                instructor: "Dr. Alex Kumar",
+                lessons: 48,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 95
+            },
+            {
+                id: 6,
+                title: "Git & GitHub Professional",
+                description: "Professional version control with Git, GitHub Actions, branching strategies, and team collaboration.",
+                duration: "2h 10m",
+                actualMinutes: 130,
+                videoId: "RGOj5yH7evk",
+                thumbnail: "https://img.youtube.com/vi/RGOj5yH7evk/maxresdefault.jpg",
+                level: "Beginner",
+                price: 2489,
+                originalPrice: 4149,
+                rating: 4.5,
+                students: 15678,
+                instructor: "Tom Wilson",
+                lessons: 16,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 7,
+                title: "Machine Learning Masterclass",
+                description: "Advanced ML course covering algorithms, neural networks, deep learning, and real-world AI projects.",
+                duration: "6h 30m",
+                actualMinutes: 390,
+                videoId: "7eh4d6sabA0",
+                thumbnail: "https://img.youtube.com/vi/7eh4d6sabA0/maxresdefault.jpg",
+                level: "Advanced",
+                price: 12449,
+                originalPrice: 16599,
+                rating: 4.9,
+                students: 3245,
+                instructor: "Dr. Lisa Zhang",
+                lessons: 58,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 8,
+                title: "Full Stack Web Development Bootcamp",
+                description: "Complete bootcamp: React, Node.js, MongoDB, authentication, deployment, and 3 full-stack projects.",
+                duration: "8h 45m",
+                actualMinutes: 525,
+                videoId: "nu_pCVPKzTk",
+                thumbnail: "https://img.youtube.com/vi/nu_pCVPKzTk/maxresdefault.jpg",
+                level: "Advanced",
+                price: 16599,
+                originalPrice: 24899,
+                rating: 4.9,
+                students: 2156,
+                instructor: "David Rodriguez",
+                lessons: 72,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 240
+            },
+            {
+                id: 9,
+                title: "Docker & Kubernetes Professional",
+                description: "Professional containerization with Docker, Kubernetes, microservices, and production deployment.",
+                duration: "3h 20m",
+                actualMinutes: 200,
+                videoId: "fqMOX6JJhGo",
+                thumbnail: "https://img.youtube.com/vi/fqMOX6JJhGo/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 7469,
+                originalPrice: 10789,
+                rating: 4.7,
+                students: 4321,
+                instructor: "James Park",
+                lessons: 28,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 10,
+                title: "AWS Cloud Architect Certification",
+                description: "Complete AWS certification prep with hands-on labs, real projects, and exam preparation materials.",
+                duration: "4h 55m",
+                actualMinutes: 295,
+                videoId: "ulprqHHWlng",
+                thumbnail: "https://img.youtube.com/vi/ulprqHHWlng/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 10789,
+                originalPrice: 14939,
+                rating: 4.8,
+                students: 7654,
+                instructor: "Maria Santos",
+                lessons: 45,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 120
+            },
+            {
+                id: 11,
+                title: "Cybersecurity Professional Course",
+                description: "Complete cybersecurity training: ethical hacking, penetration testing, and security frameworks.",
+                duration: "4h 10m",
+                actualMinutes: 250,
+                videoId: "U_P23SqJaDc",
+                thumbnail: "https://img.youtube.com/vi/U_P23SqJaDc/maxresdefault.jpg",
+                level: "Beginner",
+                price: 9129,
+                originalPrice: 13279,
+                rating: 4.6,
+                students: 5678,
+                instructor: "Robert Kim",
+                lessons: 38,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 12,
+                title: "Flutter Mobile App Development",
+                description: "Complete Flutter course with Dart, state management, Firebase integration, and app store deployment.",
+                duration: "5h 40m",
+                actualMinutes: 340,
+                videoId: "VPvVD8t02U8",
+                thumbnail: "https://img.youtube.com/vi/VPvVD8t02U8/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 9959,
+                originalPrice: 14109,
+                rating: 4.7,
+                students: 3987,
+                instructor: "Anna Lee",
+                lessons: 52,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 13,
+                title: "Database Design & SQL Mastery",
+                description: "Professional database design, advanced SQL, performance optimization, and database administration.",
+                duration: "3h 15m",
+                actualMinutes: 195,
+                videoId: "HXV3zeQKqGY",
+                thumbnail: "https://img.youtube.com/vi/HXV3zeQKqGY/maxresdefault.jpg",
+                level: "Beginner",
+                price: 5809,
+                originalPrice: 8299,
+                rating: 4.5,
+                students: 8765,
+                instructor: "Carlos Martinez",
+                lessons: 32,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 75
+            },
+            {
+                id: 14,
+                title: "Blockchain Development Masterclass",
+                description: "Complete blockchain course: Solidity, smart contracts, DeFi, NFTs, and Web3 development.",
+                duration: "4h 25m",
+                actualMinutes: 265,
+                videoId: "M576WGiDBdQ",
+                thumbnail: "https://img.youtube.com/vi/M576WGiDBdQ/maxresdefault.jpg",
+                level: "Advanced",
+                price: 14939,
+                originalPrice: 20749,
+                rating: 4.8,
+                students: 2345,
+                instructor: "Kevin Nakamoto",
+                lessons: 48,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 15,
+                title: "UI/UX Design Professional Course",
+                description: "Complete design course: Figma, Adobe XD, user research, prototyping, and design systems.",
+                duration: "3h 35m",
+                actualMinutes: 215,
+                videoId: "c9Wg6Cb_YlU",
+                thumbnail: "https://img.youtube.com/vi/c9Wg6Cb_YlU/maxresdefault.jpg",
+                level: "Beginner",
+                price: 6639,
+                originalPrice: 9959,
+                rating: 4.7,
+                students: 6543,
+                instructor: "Sophie Brown",
+                lessons: 35,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 160
+            },
+            {
+                id: 16,
+                title: "DevOps Engineering Bootcamp",
+                description: "Professional DevOps: Jenkins, GitLab CI, Terraform, monitoring, and infrastructure as code.",
+                duration: "5h 15m",
+                actualMinutes: 315,
+                videoId: "scEDHsr3APg",
+                thumbnail: "https://img.youtube.com/vi/scEDHsr3APg/maxresdefault.jpg",
+                level: "Advanced",
+                price: 11619,
+                originalPrice: 15769,
+                rating: 4.8,
+                students: 4567,
+                instructor: "Michael Johnson",
+                lessons: 56,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 17,
+                title: "Artificial Intelligence Complete Course",
+                description: "Comprehensive AI course: neural networks, computer vision, NLP, and practical AI applications.",
+                duration: "4h 50m",
+                actualMinutes: 290,
+                videoId: "JMUxmLyrhSk",
+                thumbnail: "https://img.youtube.com/vi/JMUxmLyrhSk/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 13279,
+                originalPrice: 18259,
+                rating: 4.9,
+                students: 3456,
+                instructor: "Dr. Rachel Green",
+                lessons: 62,
+                certificate: true,
+                enrolled: true,
+                purchased: true,
+                watchTime: 85
+            },
+            {
+                id: 18,
+                title: "Unity Game Development Masterclass",
+                description: "Complete game development: 2D/3D games, C# scripting, physics, animations, and monetization.",
+                duration: "6h 20m",
+                actualMinutes: 380,
+                videoId: "gB1F9G0JXOo",
+                thumbnail: "https://img.youtube.com/vi/gB1F9G0JXOo/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 10789,
+                originalPrice: 14939,
+                rating: 4.6,
+                students: 5432,
+                instructor: "Chris Taylor",
+                lessons: 68,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 19,
+                title: "Adobe Photoshop Complete Course",
+                description: "Master photo editing, digital art, compositing, and professional retouching with Adobe Photoshop.",
+                duration: "4h 30m",
+                actualMinutes: 270,
+                videoId: "IyR_uYsRdPs",
+                thumbnail: "https://img.youtube.com/vi/IyR_uYsRdPs/maxresdefault.jpg",
+                level: "Beginner",
+                price: 5809,
+                originalPrice: 8299,
+                rating: 4.7,
+                students: 15432,
+                instructor: "Emma Davis",
+                lessons: 38,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 20,
+                title: "Video Editing with Premiere Pro",
+                description: "Professional video editing: cutting, color grading, effects, audio mixing, and YouTube optimization.",
+                duration: "5h 15m",
+                actualMinutes: 315,
+                videoId: "O3kiBuKlzPk",
+                thumbnail: "https://img.youtube.com/vi/O3kiBuKlzPk/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 7469,
+                originalPrice: 10789,
+                rating: 4.8,
+                students: 9876,
+                instructor: "Alex Turner",
+                lessons: 45,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 21,
+                title: "After Effects Motion Graphics",
+                description: "Create stunning animations, motion graphics, and visual effects for videos and presentations.",
+                duration: "4h 20m",
+                actualMinutes: 260,
+                videoId: "zVRyWzWNOM4",
+                thumbnail: "https://img.youtube.com/vi/zVRyWzWNOM4/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 6639,
+                originalPrice: 9959,
+                rating: 4.6,
+                students: 4321,
+                instructor: "Maya Patel",
+                lessons: 32,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 22,
+                title: "Blender 3D Modeling Complete",
+                description: "Master 3D modeling, texturing, lighting, and animation using Blender for games and films.",
+                duration: "6h 45m",
+                actualMinutes: 405,
+                videoId: "TPrnSACiTJ4",
+                thumbnail: "https://img.youtube.com/vi/TPrnSACiTJ4/maxresdefault.jpg",
+                level: "Advanced",
+                price: 9959,
+                originalPrice: 14109,
+                rating: 4.8,
+                students: 3456,
+                instructor: "Carlos Martinez",
+                lessons: 58,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 23,
+                title: "Digital Marketing Masterclass",
+                description: "Complete digital marketing: SEO, social media, Google Ads, email marketing, and analytics.",
+                duration: "5h 30m",
+                actualMinutes: 330,
+                videoId: "bixR-KIJKYM",
+                thumbnail: "https://img.youtube.com/vi/bixR-KIJKYM/maxresdefault.jpg",
+                level: "Beginner",
+                price: 6639,
+                originalPrice: 9959,
+                rating: 4.5,
+                students: 8765,
+                instructor: "Priya Sharma",
+                lessons: 42,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            },
+            {
+                id: 24,
+                title: "Excel Advanced Analytics",
+                description: "Master Excel for data analysis, pivot tables, macros, VBA, and business intelligence.",
+                duration: "3h 45m",
+                actualMinutes: 225,
+                videoId: "Vl0H-qTclOg",
+                thumbnail: "https://img.youtube.com/vi/Vl0H-qTclOg/maxresdefault.jpg",
+                level: "Intermediate",
+                price: 4149,
+                originalPrice: 6639,
+                rating: 4.4,
+                students: 12543,
+                instructor: "Rajesh Kumar",
+                lessons: 28,
+                certificate: true,
+                enrolled: false,
+                purchased: false,
+                watchTime: 0
+            }
+        ];
+        
+        // User's cart
+        let cart = [];
+        
+        // Purchase history
+        let purchaseHistory = JSON.parse(localStorage.getItem('purchaseHistory')) || [];
+        
+        // Load user data
+        async function loadUserData() {
+            try {
+                const response = await fetch('/api/user');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const user = await response.json();
+                
+                if (user.error) {
+                    window.location.href = '/';
+                    return;
+                }
+                
+                document.getElementById('welcomeUser').textContent = `Welcome, ${user.username}!`;
+                document.getElementById('userProfile').innerHTML = `
+                    <div class="profile-info">
+                        <h3>Account Information</h3>
+                        <p><strong>Username:</strong> ${user.username}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Member since:</strong> ${new Date(user.created_at).toLocaleDateString()}</p>
+                        <p><strong>Learning Level:</strong> Intermediate</p>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                document.getElementById('userProfile').innerHTML = '<p style="color: red;">Failed to load user data. Please refresh the page.</p>';
+            }
+        }
+        
+        // Categorize courses
+        const courseCategories = {
+            programming: courses.filter(c => [1,2,3,4,5,6].includes(c.id)),
+            design: courses.filter(c => [19,20,21,22].includes(c.id)),
+            cloud: courses.filter(c => [9,10,16].includes(c.id)),
+            ai: courses.filter(c => [7,17].includes(c.id)),
+            mobile: courses.filter(c => [12,18].includes(c.id)),
+            business: courses.filter(c => [23,24].includes(c.id))
+        };
+        
+        // Load courses by category
+        function loadCourses() {
+            Object.keys(courseCategories).forEach(category => {
+                const grid = document.getElementById(`${category}-courses`);
+                if (grid) {
+                    grid.innerHTML = courseCategories[category].map(course => {
+                const progressPercent = course.purchased ? Math.round((course.watchTime / course.actualMinutes) * 100) : 0;
+                const discount = Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100);
+                
+                return `
+                <div class="course-card ${course.purchased ? 'purchased' : ''} ${course.enrolled ? 'enrolled' : ''}" data-course-id="${course.id}">
+                    <div class="course-thumbnail">
+                        <img src="${course.thumbnail}" alt="${course.title}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDMyMCAxODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0xNDQgNzJMMTc2IDkwTDE0NCAxMDhWNzJaIiBmaWxsPSIjOUNBM0FGIi8+Cjx0ZXh0IHg9IjE2MCIgeT0iMTMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjM3MzgxIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiPkNvdXJzZSBWaWRlbzwvdGV4dD4KPC9zdmc+'">
+                        <div class="course-duration">${course.duration}</div>
+                        <div class="course-level ${course.level.toLowerCase()}">${course.level}</div>
+                        ${discount > 0 ? `<div class="discount-badge">-${discount}%</div>` : ''}
+                        ${course.purchased ? `<div class="purchased-badge">✓ Owned</div>` : ''}
+                    </div>
+                    <div class="course-info">
+                        <div class="course-header">
+                            <h3>${course.title}</h3>
+                            <div class="course-rating">
+                                <span class="stars">${'★'.repeat(Math.floor(course.rating))}${'☆'.repeat(5-Math.floor(course.rating))}</span>
+                                <span class="rating-number">${course.rating}</span>
+                                <span class="student-count">(${course.students.toLocaleString()} students)</span>
+                            </div>
+                        </div>
+                        <p class="course-description">${course.description}</p>
+                        <div class="course-meta">
+                            <span class="instructor">👨🏫 ${course.instructor}</span>
+                            <span class="lessons">📚 ${course.lessons} lessons</span>
+                            ${course.certificate ? '<span class="certificate">🏆 Certificate</span>' : ''}
+                        </div>
+                        ${course.purchased && progressPercent > 0 ? `
+                            <div class="progress-section">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${progressPercent}%"></div>
+                                </div>
+                                <span class="progress-text">${progressPercent}% Complete (${course.watchTime}/${course.actualMinutes} min)</span>
+                            </div>
+                        ` : ''}
+                        <div class="course-pricing">
+                            <div class="price-section">
+                                <span class="current-price">₹${course.price}</span>
+                                ${course.originalPrice > course.price ? `<span class="original-price">₹${course.originalPrice}</span>` : ''}
+                            </div>
+                            <div class="course-actions">
+                                ${course.purchased ? 
+                                    '<button class="btn-primary" onclick="watchCourse(' + course.id + ')">Continue Learning</button>' :
+                                    `<button class="btn-cart" onclick="addToCart(${course.id})">Add to Cart</button>
+                                     <button class="btn-buy" onclick="buyNow(${course.id})">Buy Now</button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+                    }).join('');
+                }
+            });
+            
+            updateStats();
+        }
+        
+        // Category filtering
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.dataset.category;
+                
+                // Update active button
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show/hide sections
+                document.querySelectorAll('.category-section').forEach(section => {
+                    if (category === 'all') {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = section.id.includes(category) ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+        
+        // Watch course
+        function watchCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course && course.purchased) {
+                const modal = document.getElementById('courseModal');
+                const modalContent = document.getElementById('modalContent');
+                
+                const startTime = Date.now();
+                
+                modalContent.innerHTML = `
+                    <div class="course-player">
+                        <h2>${course.title}</h2>
+                        <div class="course-progress-header">
+                            <div class="progress-info">
+                                <span>Progress: ${Math.round((course.watchTime / course.actualMinutes) * 100)}%</span>
+                                <span>•</span>
+                                <span>${course.watchTime}/${course.actualMinutes} minutes watched</span>
+                            </div>
+                            <div class="course-rating">
+                                <span class="stars">${'★'.repeat(Math.floor(course.rating))}</span>
+                                <span>${course.rating}</span>
+                            </div>
+                        </div>
+                        <div class="video-container">
+                            <iframe id="courseVideo" width="100%" height="400" 
+                                src="https://www.youtube.com/embed/${course.videoId}?enablejsapi=1" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="course-details">
+                            <div class="course-meta-detailed">
+                                <div class="meta-item">
+                                    <strong>Instructor:</strong> ${course.instructor}
+                                </div>
+                                <div class="meta-item">
+                                    <strong>Level:</strong> ${course.level}
+                                </div>
+                                <div class="meta-item">
+                                    <strong>Lessons:</strong> ${course.lessons}
+                                </div>
+                                <div class="meta-item">
+                                    <strong>Students:</strong> ${course.students.toLocaleString()}
+                                </div>
+                            </div>
+                            <p class="course-description-detailed">${course.description}</p>
+                            ${course.certificate ? '<div class="certificate-info">🏆 <strong>Certificate of Completion</strong> - Earn a certificate when you complete this course</div>' : ''}
+                        </div>
+                    </div>
+                `;
+                
+                modal.style.display = 'block';
+                
+                const trackingInterval = setInterval(() => {
+                    if (modal.style.display === 'none') {
+                        clearInterval(trackingInterval);
+                        const watchedMinutes = Math.floor((Date.now() - startTime) / 60000);
+                        if (watchedMinutes > 0) {
+                            course.watchTime = Math.min(course.watchTime + watchedMinutes, course.actualMinutes);
+                            updateStats();
+                        }
+                    }
+                }, 60000);
+            }
+        }
+        
+        // Add to cart
+        function addToCart(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course && !cart.find(c => c.id === courseId)) {
+                cart.push(course);
+                showNotification(`${course.title} added to cart!`, 'success');
+            }
+        }
+        
+        // Buy now
+        function buyNow(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                purchaseCourse(course);
+            }
+        }
+        
+        // Purchase course
+        function purchaseCourse(course) {
+            showNotification('Processing payment...', 'info');
+            
+            setTimeout(() => {
+                course.purchased = true;
+                course.enrolled = true;
+                
+                purchaseHistory.push({
+                    ...course,
+                    purchaseDate: new Date().toISOString(),
+                    amountPaid: course.price
+                });
+                localStorage.setItem('purchaseHistory', JSON.stringify(purchaseHistory));
+                
+                cart = cart.filter(c => c.id !== course.id);
+                
+                loadCourses();
+                showNotification(`Successfully purchased ${course.title}! You can now start learning.`, 'success');
+            }, 2000);
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-icon">${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+        
+        // Tab navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                
+                // Update active nav button
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update active tab content
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Modal functionality
+        const modal = document.getElementById('courseModal');
+        const closeBtn = document.querySelector('.close');
+        
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                await fetch('/logout', { method: 'POST' });
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Logout error:', error);
+                window.location.href = '/';
+            }
+        });
+        
+        // Update statistics
+        function updateStats() {
+            const purchasedCourses = courses.filter(course => course.purchased);
+            const totalWatchTime = purchasedCourses.reduce((total, course) => total + course.watchTime, 0);
+            const totalHours = Math.floor(totalWatchTime / 60);
+            const remainingMinutes = totalWatchTime % 60;
+            
+            document.getElementById('enrolledCount').textContent = purchasedCourses.length;
+            document.getElementById('totalTime').textContent = `${totalHours}h ${remainingMinutes}m`;
+        }
+        
+        // Initialize
+        loadUserData();
+        loadCourses();
+        updateStats();
+    </script>
+</body>
+</html>
